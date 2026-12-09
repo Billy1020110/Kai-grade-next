@@ -1,21 +1,24 @@
-# Kai Grade NEXT V1.5
-讓每一筆成績，都成為進步的依據。
+# Kai Grade NEXT V1.5 — 可執行整合版
 
-## 部署
-將本專案所有檔案與資料夾上傳至 GitHub repository 的 `main` 分支根目錄，然後在 Settings → Pages 將 Build and deployment 設為 **GitHub Actions**。推送後由 Actions 部署。
+## 使用方式
+1. 解壓縮 ZIP。
+2. 將資料夾內的 `index.html` 上傳到 GitHub Repository `Billy1020110/Kai-grade-next`，取代該 repo 的 `index.html`。
+3. 保留原本的 `manifest.webmanifest`、`sw.js`、`assets/` 等檔案。
+4. 開啟 GitHub Pages 網址並重新整理。
 
-## 已實作功能
-- 響應式 UI、深色／淺色模式
-- 成績新增、編輯、刪除、搜尋、CSV 匯出
-- 考試新增、編輯、封存、刪除
-- 錯題練習庫、學習任務、筆記中心
-- 整體與各科平均統計、學期彙整與列印
-- IndexedDB 本機資料保存、JSON 備份與還原
-- PWA manifest、Service Worker 基本離線快取
-- GitHub Actions GitHub Pages 部署流程
+## 已包含
+- 總覽、成績、考試、錯題、任務、筆記、分析、資料中心。
+- 完全手動的科目／冊別／單元管理。
+- 單元進度：未開始、進行中、已完成。
+- 成績可連結科目、冊別、單元。
+- 本機自動保存、JSON 匯入匯出、CSV 匯出。
+- GitHub Contents API 手動上傳、讀取檢查、還原。
 
-## 資料安全
-資料存在目前瀏覽器的 IndexedDB，不會自動跨裝置同步。請定期下載 JSON 備份。不要在公開前端程式碼中放入 GitHub Token、密碼或私人資料。
+## GitHub 雲端設定
+在「雲端」頁面輸入 Fine-grained PAT。需限定 Repository `Kai-grade-next`，權限 `Contents: Read and write`、`Metadata: Read-only`。Token 只在目前分頁 session 中保留，重新整理需重輸。
 
-## 尚未包含
-雲端同步與衝突解決、推播通知、XLSX 匯入、生成式 AI、完整操作歷史、自動備份與完整自動化測試尚未實作。本版的分析是規則統計，不是生成式 AI。
+## 注意
+- 本版雲端同步為手動上傳／還原，沒有背景自動同步或自動三方合併。
+- Repository 若為 Public，雲端 JSON 備份任何人都能讀取。
+- 本版使用 localStorage 保存本機資料；若原本 V1.5 IndexedDB 中已有資料，請先用舊版匯出 JSON，再用新版資料中心匯入。
+- 此 ZIP 是獨立整合版，並非已推送到 GitHub；GitHub Pages 必須由使用者上傳檔案後才會更新。
